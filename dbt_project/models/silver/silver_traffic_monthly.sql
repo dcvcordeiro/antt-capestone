@@ -39,10 +39,10 @@ select
         btrim(sentido)                     as direction,
         btrim(tipo_de_veiculo)             as vehicle_type,
         to_date(mes_ano, 'Mon-YY')         as month_start,
-        TRUNC(REPLACE(volume_total, ',', '.')::numeric)::integer                 as volume_total
+        volume_total                          as volume_total
     from {{ ref('stg_toll_traffic') }}
     where 1=1
-    and TRUNC(REPLACE(volume_total, ',', '.')::numeric)::integer >= 0  -- decision: drop the 3 anomalies
+    and volume_total >= 0  -- decision: drop the 3 anomalies
     and LENGTH(btrim(praca)) > 20 -- decision: drop non-parsable plaza_name
 ),
 
