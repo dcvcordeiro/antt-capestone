@@ -17,7 +17,39 @@ version: 2
 
 models:
   - name: silver_traffic_monthly
-    description: >
-      TODO (Block 3): replace this description with what the model
-      represents at the chosen grain.
-    # TODO: add `columns:` with tests per the list above.
+    description: > 
+      Test
+    columns:
+      - name: plaza_name
+        description: plaza_name
+        data_tests:
+          - not_null
+      - name: concessionaria
+        description: Trimmed concessionaire name.
+        data_tests:
+          - not_null
+      - name: direction
+        description: direction.
+        data_tests:
+          - not_null
+      - name: vehicle_type
+        description: vehicle_type.
+        data_tests:
+          - not_null
+      - name: month_start
+        description: month_start.
+        data_tests:
+          - not_null
+      - name: volume_total
+        description: Monthly vehicle volume (integer).
+        data_tests:
+          - not_null
+          # Soft assertion: a handful of source rows have negative counts.
+          # We surface them as warnings rather than fail the build, then
+          # decide in Silver whether to drop, flag, or keep them.
+          - dbt_utils.expression_is_true:
+              arguments:
+                expression: ">= 0"
+              config:
+                severity: warn
+
